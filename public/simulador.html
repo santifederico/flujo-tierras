@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulador del fondo fiduciario – Ord. 7446</title>
+<style>:root{color-scheme:light;--bg:#fff;--fg:#1f1f1f;--mu:#6b6b6b;--bd:#ddd;--cd:#f6f6f4}
+body{font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:980px;margin:auto;padding:16px}
+h1{font-size:20px}.mu{color:var(--mu);font-size:13px}.w{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}input{width:64px;padding:3px;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:4px}
+.k{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.k div{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;min-width:140px}
+.k b{display:block;font-size:18px}.bad{color:#c0392b}.ok{color:#1d9e75}svg{width:100%;height:auto}</style></head><body>
+<p><a href="index.html">← Flujo de la ordenanza</a></p>
+<h1>Simulador del Fondo Fiduciario de Suelo y Hábitat</h1>
+<p class="mu">Todo en HMJ (haber mínimo jubilatorio). Tasas reales anuales. Los valores iniciales son <b>placeholders</b>: reemplazalos con datos reales. Cambiá un valor y se recalcula.</p>
+<div>Lotes <input id="N" type="number"> · Costo por lote (HMJ) <input id="C" type="number"> · Tasa del fondo <input id="D" type="number" step="0.01"></div>
+<div class="w"><table id="T"></table></div><div class="k" id="K"></div>
+<div class="w"><svg id="S" viewBox="0 0 600 220"></svg></div>
+<p class="mu">Caja acumulada en HMJ (sin descontar): inversión total en el mes 0 y cobro de cuotas con mora. Misma lógica que <code>simulador.py</code>.</p>
+<script>
+const m=r=>Math.pow(1+r,1/12)-1,
+ cuota=(p,r,n)=>m(r)==0?p/n:p*m(r)/(1-Math.pow(1+m(r),-n)),
+ vp=(c,d,n)=>m(d)==0?c*n:c*(1-Math.pow(1+m(d),-n))/m(d);
+function sim(P){const co=P.costo_lote_hmj,d=P.tasa_fondo,N=P.lotes;
+ const F=P.tramos.map(t=>{const n=N*t.share,c=cuota(co*t.factor,t.tasa,t.plazo),v=vp(c,d,t.plazo)*(1-t.mora),r=c/t.ingreso;
+  return{...t,n,precio:co*t.factor,c,r,al:t.tope!=null&&r>t.tope,sub:co-v,res:n*(v-co)}});
+ const tot=F.reduce((a,f)=>a+f.res,0),L=P.tramos.at(-1),k=vp(cuota(co,L.tasa,L.plazo),d,L.plazo)*(1-L.mora),n4=N*L.share,
+  feq=n4&&k?(co-(tot-F.at(-1).res)/n4)/k:null,mx=Math.max(...P.tramos.map(t=>t.plazo));
+ let ac=-N*co,pb=null,S=[[0,ac]];
+ for(let i=1;i<=mx;i++){ac+=P.tramos.reduce((a,t)=>a+(i<=t.plazo?N*t.share*(1-t.mora)*cuota(co*t.factor,t.tasa,t.plazo):0),0);
+  if(pb==null&&ac>=0)pb=i;if(i%12==0||i==mx)S.push([i,ac])}
+ return{F,tot,feq,pb,S}}
+let P;const $=i=>document.getElementById(i),f1=x=>x.toFixed(1),pc=x=>(x*100).toFixed(1)+'%';
+const cols=[['share','Parte de lotes (0-1)'],['ingreso','Ingreso HMJ'],['factor','Factor precio'],['plazo','Plazo (m)'],['tasa','Tasa real'],['mora','Mora'],['tope','Tope cuota/ing.']];
+function draw(){const R=sim(P);
+ $('T').innerHTML='<tr><th>Tramo</th>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'<th>Precio</th><th>Cuota</th><th>Cuota/ing.</th><th>Subsidio/lote</th><th>Resultado</th></tr>'+
+ R.F.map((f,i)=>`<tr><td>${f.nombre}</td>`+cols.map(c=>`<td><input data-i="${i}" data-k="${c[0]}" type="number" step="any" value="${f[c[0]]??''}"></td>`).join('')+
+ `<td>${f1(f.precio)}</td><td>${f.c.toFixed(3)}</td><td class="${f.al?'bad':''}">${pc(f.r)}${f.al?' ⚠':''}</td><td>${f1(f.sub)}</td><td class="${f.res<0?'bad':'ok'}">${f1(f.res)}</td></tr>`).join('');
+ $('K').innerHTML=`<div>Resultado del fondo (VP)<b class="${R.tot<0?'bad':'ok'}">${f1(R.tot)} HMJ</b></div>
+ <div>Factor de equilibrio (último tramo)<b>${R.feq?R.feq.toFixed(2):'—'}</b></div><div>Recupero de la inversión<b>${R.pb?'mes '+R.pb:'no recupera'}</b></div>`;
+ const s=R.S,xs=Math.max(...s.map(p=>p[0])),lo=Math.min(...s.map(p=>p[1]),0),hi=Math.max(...s.map(p=>p[1]),0),
+  X=x=>40+x/xs*540,Y=y=>200-(y-lo)/(hi-lo||1)*180;
+ $('S').innerHTML=`<line x1="40" x2="580" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".3"/>
+ <polyline fill="none" stroke="#378ADD" stroke-width="2.5" points="${s.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>
+ <text x="4" y="${Y(hi)+4}" font-size="11" fill="currentColor">${Math.round(hi)}</text><text x="4" y="${Y(lo)}" font-size="11" fill="currentColor">${Math.round(lo)}</text>
+ <text x="40" y="216" font-size="11" fill="currentColor">mes 0</text><text x="540" y="216" font-size="11" fill="currentColor">mes ${xs}</text>`;
+ $('T').querySelectorAll('input').forEach(e=>e.onchange=()=>{const v=e.value===''?null:+e.value;P.tramos[e.dataset.i][e.dataset.k]=v;draw()});
+}
+fetch('parametros.json').then(r=>r.json()).then(p=>{P=p;[['N','lotes'],['C','costo_lote_hmj'],['D','tasa_fondo']].forEach(([i,k])=>{$(i).value=P[k];$(i).onchange=e=>{P[k]=+e.target.value;draw()}});draw()})
+.catch(()=>document.body.insertAdjacentHTML('beforeend','<p class="bad">No se pudo cargar parametros.json (corré simulador.py).</p>'));
+</script></body></html>

@@ -1,0 +1,699 @@
+{
+ "actores": {
+  "vecino": [
+   "Vecino/a solicitante",
+   "#378ADD"
+  ],
+  "dtf": [
+   "Dirección de Tierras Fiscales",
+   "#1D9E75"
+  ],
+  "spds": [
+   "Sec. Planificación y Des. Sustentable",
+   "#639922"
+  ],
+  "com": [
+   "Comisión de Preadjudicación",
+   "#BA7517"
+  ],
+  "cd": [
+   "Concejo Deliberante",
+   "#7F77DD"
+  ],
+  "pe": [
+   "Intendente / Poder Ejecutivo",
+   "#D85A30"
+  ],
+  "dop": [
+   "Dirección de Obras Particulares",
+   "#D4537E"
+  ],
+  "esc": [
+   "Subdirección de Escrituración",
+   "#888780"
+  ],
+  "ds": [
+   "Sec. Desarrollo Social",
+   "#E0B000"
+  ]
+ },
+ "steps": {
+  "s1": {
+   "fase": "1 Inscripción",
+   "tipo": "t",
+   "titulo": "Inscripción en RUSTIFIV",
+   "desc": "El interesado completa la solicitud (Anexo I) y se inscribe en el Registro Único de Solicitudes de Tierras Fiscales para Vivienda. Es requisito para las parcelas generales y sociales y exige acreditar domicilio en el ejido municipal.",
+   "actor": "vecino",
+   "arts": "13, 14, 18",
+   "plazo": "Acreditar domicilio en el ejido",
+   "docs": [
+    "anexo1"
+   ],
+   "next": [
+    [
+     "s2",
+     ""
+    ]
+   ]
+  },
+  "s2": {
+   "fase": "2 Planificación",
+   "tipo": "t",
+   "titulo": "Análisis de demanda y planificación",
+   "desc": "La Secretaría analiza la demanda registrada en el RUSTIFIV y elabora la planificación de las parcelas a ofrecer.",
+   "actor": "spds",
+   "arts": "13",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "s3",
+     ""
+    ]
+   ]
+  },
+  "s3": {
+   "fase": "2 Planificación",
+   "tipo": "t",
+   "titulo": "Resolución fundada: parcelas disponibles, destino y valor",
+   "desc": "Por resolución fundada, y en acuerdo con otras áreas municipales, se declaran las parcelas disponibles, se fija su destino y el valor de la tierra según la Ordenanza Impositiva u otra específica.",
+   "actor": "spds",
+   "arts": "15, 16",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "s4",
+     ""
+    ],
+    [
+     "e1",
+     "parcela especial"
+    ],
+    [
+     "c1",
+     "conjunto de viviendas"
+    ]
+   ]
+  },
+  "s4": {
+   "fase": "3 Convocatoria",
+   "tipo": "t",
+   "titulo": "Convocatoria pública (radio, web, carteleras, libro de registro)",
+   "desc": "Las parcelas disponibles se ofrecen en medios radiales, en la web municipal y en carteleras del municipio y de las delegaciones de Las Grutas y San Antonio Este, con plano de las parcelas. El detalle se asienta en un libro habilitado. Se aplica a nuevos planes de urbanización.",
+   "actor": "spds",
+   "arts": "15, 17",
+   "plazo": "Solicitudes: 15 días hábiles desde la publicación",
+   "docs": [],
+   "next": [
+    [
+     "s5",
+     ""
+    ]
+   ]
+  },
+  "s5": {
+   "fase": "3 Convocatoria",
+   "tipo": "t",
+   "titulo": "Presentación de solicitud y requisitos",
+   "desc": "Dentro de los 15 días hábiles de la publicación, los interesados presentan su solicitud. Para parcelas sociales se suman declaraciones juradas, constancias de no propiedad, ingreso familiar acotado, 6 años de residencia y alguna condición del Art. 20 (familia numerosa, mayores de 65, monoparental o discapacidad).",
+   "actor": "vecino",
+   "arts": "17, 18, 20",
+   "plazo": "15 días hábiles",
+   "docs": [
+    "ddjj_destino",
+    "ddjj_inmuebles"
+   ],
+   "next": [
+    [
+     "s6",
+     ""
+    ]
+   ]
+  },
+  "s6": {
+   "fase": "4 Evaluación",
+   "tipo": "t",
+   "titulo": "Verificación de requisitos y puntaje (sociales: informe socioeconómico de Desarrollo Social)",
+   "desc": "La Dirección de Tierras Fiscales verifica los requisitos del Art. 18 y asigna puntaje: 1 punto por año de residencia en el ejido urbano y 3 por discapacidad en el grupo familiar. En parcelas sociales, Desarrollo Social aporta el informe socioeconómico ambiental.",
+   "actor": "dtf",
+   "arts": "18-20",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "s7",
+     ""
+    ]
+   ]
+  },
+  "s7": {
+   "fase": "4 Evaluación",
+   "tipo": "d",
+   "titulo": "¿Empate de puntaje?",
+   "desc": "Si dos o más aspirantes quedan empatados en puntaje, se define por sorteo público.",
+   "actor": "com",
+   "arts": "19",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "s7b",
+     "sí"
+    ],
+    [
+     "s8",
+     "no"
+    ]
+   ]
+  },
+  "s7b": {
+   "fase": "4 Evaluación",
+   "tipo": "t",
+   "titulo": "Sorteo público y Acta",
+   "desc": "La Comisión invita a los aspirantes al sorteo público y se labra un Acta de lo actuado.",
+   "actor": "com",
+   "arts": "19",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "s8",
+     ""
+    ]
+   ]
+  },
+  "s8": {
+   "fase": "5 Dictamen",
+   "tipo": "t",
+   "titulo": "Dictamen de la Comisión (unánime o por mayoría)",
+   "desc": "La Comisión (2 concejales, 2 representantes del Ejecutivo y un Revisor de Cuentas) emite dictamen con quórum de 3 miembros. Solo los dictámenes unánimes o por mayoría pueden tratarse en el Concejo.",
+   "actor": "com",
+   "arts": "9, 10, 22",
+   "plazo": "Quórum: 3 miembros",
+   "docs": [],
+   "next": [
+    [
+     "s9",
+     ""
+    ]
+   ]
+  },
+  "s9": {
+   "fase": "5 Dictamen",
+   "tipo": "t",
+   "titulo": "Publicación de lista de probables preadjudicatarios",
+   "desc": "Durante 5 días se publica la lista de probables preadjudicatarios en la cartelera de la Dirección, en las redes oficiales y en medios de comunicación.",
+   "actor": "dtf",
+   "arts": "24",
+   "plazo": "5 días",
+   "docs": [],
+   "next": [
+    [
+     "s10",
+     ""
+    ]
+   ]
+  },
+  "s10": {
+   "fase": "5 Dictamen",
+   "tipo": "d",
+   "titulo": "¿Hay impugnaciones?",
+   "desc": "Vencida la publicación, hay 5 días para presentar impugnaciones ante la Comisión. Si no hay ninguna, el trámite sigue al Concejo.",
+   "actor": "vecino",
+   "arts": "24",
+   "plazo": "5 días para impugnar",
+   "docs": [],
+   "next": [
+    [
+     "s10b",
+     "sí"
+    ],
+    [
+     "s11",
+     "no"
+    ]
+   ]
+  },
+  "s10b": {
+   "fase": "5 Dictamen",
+   "tipo": "t",
+   "titulo": "Impugnación, traslado y resolución (inapelable)",
+   "desc": "Se da traslado al impugnado por 48 horas para que conteste y aporte prueba. La Comisión resuelve en 10 días, en general sin apertura a prueba, y su resolución es inapelable. El Concejo no puede sancionar la ordenanza hasta cumplir este paso.",
+   "actor": "com",
+   "arts": "24",
+   "plazo": "Traslado 48 h · resolución 10 días",
+   "docs": [
+    "impugnacion"
+   ],
+   "next": [
+    [
+     "s11",
+     ""
+    ]
+   ]
+  },
+  "s11": {
+   "fase": "6 Sanción",
+   "tipo": "t",
+   "titulo": "Ordenanza de preadjudicación (o permiso/comodato por Resolución)",
+   "desc": "El Concejo aprueba o deniega la preadjudicación mediante ordenanza (los permisos precarios y comodatos, por resolución), siempre con dictamen previo de la Comisión. Con los dos tercios de sus miembros puede preadjudicar en forma directa por razones fundadas.",
+   "actor": "cd",
+   "arts": "10",
+   "plazo": "2/3 para preadjudicación directa",
+   "docs": [
+    "anexo3",
+    "anexo4"
+   ],
+   "next": [
+    [
+     "s12",
+     ""
+    ]
+   ]
+  },
+  "s12": {
+   "fase": "6 Sanción",
+   "tipo": "t",
+   "titulo": "Promulgación por decreto del Intendente",
+   "desc": "El Intendente promulga la ordenanza por decreto, refrendado por el Secretario de Planificación y Desarrollo Sustentable (ejemplo: Decreto 322/2025).",
+   "actor": "pe",
+   "arts": "—",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "s13",
+     ""
+    ]
+   ]
+  },
+  "s13": {
+   "fase": "6 Sanción",
+   "tipo": "t",
+   "titulo": "Publicación de la preadjudicación",
+   "desc": "La preadjudicación se publica 5 días en medios locales o redes sociales. Desde el primer día de publicación corren 15 días hábiles para firmar el contrato y abonar los montos establecidos.",
+   "actor": "dtf",
+   "arts": "10",
+   "plazo": "5 días de publicación",
+   "docs": [],
+   "next": [
+    [
+     "s14",
+     ""
+    ]
+   ]
+  },
+  "s14": {
+   "fase": "6 Sanción",
+   "tipo": "d",
+   "titulo": "¿Firmó y pagó dentro de 15 días hábiles?",
+   "desc": "Si el preadjudicatario no firma ni paga dentro del plazo, la preadjudicación queda sin efecto de forma automática.",
+   "actor": "vecino",
+   "arts": "10",
+   "plazo": "15 días hábiles desde 1° día de publicación",
+   "docs": [],
+   "next": [
+    [
+     "s15",
+     "sí"
+    ],
+    [
+     "baja",
+     "no"
+    ]
+   ]
+  },
+  "baja": {
+   "fase": "Salidas",
+   "tipo": "t",
+   "titulo": "Baja automática de la preadjudicación (DTF notifica al Concejo)",
+   "desc": "La Secretaría de Planificación, a través de la Dirección de Tierras, notifica al Concejo la baja por incumplimiento.",
+   "actor": "dtf",
+   "arts": "10",
+   "plazo": "",
+   "docs": [],
+   "next": []
+  },
+  "s15": {
+   "fase": "7 Contrato",
+   "tipo": "t",
+   "titulo": "Contrato de preadjudicación (Tenencia Condicionada)",
+   "desc": "Se firma el Contrato de Preadjudicación (Anexo II), que otorga la tenencia condicionada de la parcela y fija precio, forma de pago, obligación de construir y plazos. Lleva la leyenda de intransferibilidad entre particulares sin consentimiento municipal por ordenanza.",
+   "actor": "pe",
+   "arts": "6, 39",
+   "plazo": "",
+   "docs": [
+    "anexo2"
+   ],
+   "next": [
+    [
+     "s16",
+     ""
+    ],
+    [
+     "cp",
+     "cede derechos"
+    ],
+    [
+     "ref",
+     "con deuda"
+    ]
+   ]
+  },
+  "s16": {
+   "fase": "8 Obra",
+   "tipo": "t",
+   "titulo": "Presentación de planos",
+   "desc": "Primer hito de obra: presentar el proyecto. Pueden usarse planos municipales de la Dirección de Obras Particulares, sin costo para quien acredite ingresos de hasta 2 haberes mínimos. Los plazos corren desde la firma o desde que la parcela cuenta con red eléctrica y agua potable.",
+   "actor": "vecino",
+   "arts": "39",
+   "plazo": "18 meses (especiales 12)",
+   "docs": [],
+   "next": [
+    [
+     "s17",
+     ""
+    ]
+   ]
+  },
+  "s17": {
+   "fase": "8 Obra",
+   "tipo": "t",
+   "titulo": "Inicio de obra",
+   "desc": "Se inician las obras de acuerdo con el plano aprobado, dentro del plazo contractual.",
+   "actor": "dop",
+   "arts": "39",
+   "plazo": "24 meses (especiales 18)",
+   "docs": [],
+   "next": [
+    [
+     "s18",
+     ""
+    ]
+   ]
+  },
+  "s18": {
+   "fase": "8 Obra",
+   "tipo": "t",
+   "titulo": "Final de obra",
+   "desc": "Se finaliza la construcción y se solicita el Certificado Final de Obra.",
+   "actor": "dop",
+   "arts": "39",
+   "plazo": "48 meses",
+   "docs": [],
+   "next": [
+    [
+     "s19",
+     ""
+    ]
+   ]
+  },
+  "s19": {
+   "fase": "8 Obra",
+   "tipo": "d",
+   "titulo": "¿Cumplió los plazos?",
+   "desc": "Si vence alguno de los plazos contractuales (planos, inicio o final de obra), puede pedirse su renovación. Si se cumplieron, se pasa a la escrituración.",
+   "actor": "dop",
+   "arts": "39-42",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "s20",
+     "sí"
+    ],
+    [
+     "ren",
+     "no"
+    ]
+   ]
+  },
+  "ren": {
+   "fase": "8 Obra",
+   "tipo": "t",
+   "titulo": "Convenio de nuevos plazos + Derecho de Oficina (máx. 3)",
+   "desc": "El Ejecutivo puede renovar plazos mediante hasta tres convenios sucesivos, cada vez más cortos, con pago de Derecho de Oficina según el atraso (en generales y sociales, del 5 % al 50 % del valor de la tierra). Tras el tercer incumplimiento no se pueden firmar más convenios y se avanza hacia la caducidad.",
+   "actor": "dtf",
+   "arts": "40-42",
+   "plazo": "1°: 8 cuotas · 2°: 6 · 3°: 4",
+   "docs": [
+    "renovacion"
+   ],
+   "next": [
+    [
+     "s20",
+     "cumple"
+    ],
+    [
+     "cad",
+     "3° convenio incumplido"
+    ]
+   ]
+  },
+  "s20": {
+   "fase": "9 Escrituración",
+   "tipo": "t",
+   "titulo": "Certificado Final de Obra y solicitud de escrituración",
+   "desc": "Con la obra terminada, el titular obtiene el Final de Obra y presenta la documentación: pago total de la tierra, libres deuda, CUIL/CUIT, DNI y declaración de datos. El Anexo II otorga 180 días para cumplimentar los requisitos.",
+   "actor": "vecino",
+   "arts": "48",
+   "plazo": "180 días desde Final de Obra (Anexo II, cl. 7)",
+   "docs": [
+    "escrituracion"
+   ],
+   "next": [
+    [
+     "s21",
+     ""
+    ]
+   ]
+  },
+  "s21": {
+   "fase": "9 Escrituración",
+   "tipo": "t",
+   "titulo": "Escritura traslativa de dominio e inscripción",
+   "desc": "La Subdirección de Escrituración tramita la escritura traslativa de dominio ante Catastro y el Registro de la Propiedad. Por excepción, y con ordenanza, puede intervenir un escribano particular o la Escribanía General de Gobierno.",
+   "actor": "esc",
+   "arts": "49-50",
+   "plazo": "",
+   "docs": [],
+   "next": []
+  },
+  "cad": {
+   "fase": "Salidas",
+   "tipo": "t",
+   "titulo": "Caducidad (decreta el Ejecutivo; Hacienda fija pago de mejoras útiles autorizadas)",
+   "desc": "Si el preadjudicatario incumple la obligación principal o el contrato, el Ejecutivo puede decretar la caducidad sin derecho a reclamo. Solo se restituye el valor justipreciado de las mejoras útiles autorizadas, y Hacienda fija la forma de pago.",
+   "actor": "pe",
+   "arts": "43-46",
+   "plazo": "",
+   "docs": [],
+   "next": []
+  },
+  "cp": {
+   "fase": "Ramas",
+   "tipo": "t",
+   "titulo": "Certificado de Prioridad (cambio de titular)",
+   "desc": "Permite que un preadjudicatario ceda su lugar a otra persona con prioridad. Requiere 24 meses desde la preadjudicación, tierra pagada, libres deuda, consentimiento conyugal y que el nuevo titular cumpla los requisitos. Ninguna de las partes puede acceder a lotes sociales o generales en los siguientes 5 años.",
+   "actor": "vecino",
+   "arts": "32-38",
+   "plazo": "≥24 meses desde la preadjudicación; tierra pagada",
+   "docs": [
+    "prioridad"
+   ],
+   "next": [
+    [
+     "cp2",
+     ""
+    ]
+   ]
+  },
+  "cp2": {
+   "fase": "Ramas",
+   "tipo": "t",
+   "titulo": "Dictamen + Ordenanza; nuevo titular paga en 15 días hábiles",
+   "desc": "La Comisión dictamina y el Concejo sanciona la ordenanza. El nuevo titular abona en 15 días hábiles: 100 % del valor de la tierra si cumple los requisitos del RUSTIFIV, o 150 % si no (hay condiciones distintas para familiares directos y parcelas sociales).",
+   "actor": "cd",
+   "arts": "33-34",
+   "plazo": "Impedimento 5 años (36 meses en disolución conyugal)",
+   "docs": [],
+   "next": []
+  },
+  "ref": {
+   "fase": "Ramas",
+   "tipo": "t",
+   "titulo": "Refinanciación de deuda sobre la tierra",
+   "desc": "Quien tiene deuda sobre la tierra puede refinanciarla: al contado con intereses, o en hasta 48 cuotas con indexación mensual por UTR, mediante convenio con la Dirección de Tierras Fiscales.",
+   "actor": "dtf",
+   "arts": "47",
+   "plazo": "Contado o hasta 48 cuotas UTR",
+   "docs": [
+    "refinanciacion"
+   ],
+   "next": []
+  },
+  "e1": {
+   "fase": "Especiales",
+   "tipo": "t",
+   "titulo": "Licitación Pública o Concurso Público de Precios (bases y garantías por caso)",
+   "desc": "Las parcelas especiales (turísticas, industriales, de servicios, de mayor tamaño o ubicación calificada) se adjudican por licitación pública o concurso público de precios, con bases y garantías definidas en cada caso.",
+   "actor": "pe",
+   "arts": "28",
+   "plazo": "Pago: contado o cuotas UTR por ordenanza",
+   "docs": [],
+   "next": [
+    [
+     "e2",
+     ""
+    ]
+   ]
+  },
+  "e2": {
+   "fase": "Especiales",
+   "tipo": "t",
+   "titulo": "Ordenanza de adjudicación (aprobación del Concejo)",
+   "desc": "El Concejo aprueba la adjudicación mediante ordenanza. Luego sigue el circuito de promulgación, contrato y obra, con los plazos de parcelas especiales y pago de contado o en cuotas según ordenanza.",
+   "actor": "cd",
+   "arts": "6, 28",
+   "plazo": "Plazos de obra: planos 12 m · inicio 18 m · final 48 m",
+   "docs": [],
+   "next": [
+    [
+     "s12",
+     ""
+    ]
+   ]
+  },
+  "c1": {
+   "fase": "Conjuntos",
+   "tipo": "t",
+   "titulo": "Convenio de compensación con IPPV u organismo: 2 viviendas (≥45 m²) por hectárea cedida",
+   "desc": "Antes de ceder tierras a un organismo (IPPV, sindicatos, mutuales u otros), el Ejecutivo firma un convenio por el cual, por cada hectárea cedida, el Municipio recibe 2 viviendas de al menos 45 m².",
+   "actor": "pe",
+   "arts": "27 a",
+   "plazo": "Respetar cesiones para reservas fiscales y espacio público (Art. 26)",
+   "docs": [],
+   "next": [
+    [
+     "c2",
+     ""
+    ]
+   ]
+  },
+  "c2": {
+   "fase": "Conjuntos",
+   "tipo": "t",
+   "titulo": "El Concejo ratifica el convenio",
+   "desc": "El Concejo toma conocimiento del convenio de compensación y ratifica su contenido.",
+   "actor": "cd",
+   "arts": "27 b",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "c3",
+     ""
+    ]
+   ]
+  },
+  "c3": {
+   "fase": "Conjuntos",
+   "tipo": "t",
+   "titulo": "Ordenanza específica de cesión de la tierra",
+   "desc": "Se sanciona una ordenanza específica que cede la tierra fiscal al organismo responsable del programa.",
+   "actor": "cd",
+   "arts": "27 b",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "c4",
+     ""
+    ]
+   ]
+  },
+  "c4": {
+   "fase": "Conjuntos",
+   "tipo": "t",
+   "titulo": "Verificación del cumplimiento del convenio antes del título de propiedad",
+   "desc": "Antes de otorgar el título de propiedad al organismo, el Ejecutivo verifica que se cumplió la compensación pactada.",
+   "actor": "pe",
+   "arts": "27 c",
+   "plazo": "",
+   "docs": [],
+   "next": [
+    [
+     "c5",
+     ""
+    ]
+   ]
+  },
+  "c5": {
+   "fase": "Conjuntos",
+   "tipo": "t",
+   "titulo": "Viviendas recibidas pasan al patrimonio municipal (uso social; auditoría anual del Concejo)",
+   "desc": "Las viviendas entregadas pasan al patrimonio municipal, no pueden adjudicarse en forma definitiva y se destinan a necesidades sociales, sanitarias o educacionales. Las administra Desarrollo Social y el Concejo las audita cada año.",
+   "actor": "ds",
+   "arts": "27 d",
+   "plazo": "No pueden adjudicarse definitivamente",
+   "docs": [],
+   "next": []
+  }
+ },
+ "docs": {
+  "anexo1": {
+   "t": "Anexo I – Solicitud de parcela fiscal (RUSTIFIV)",
+   "ref": "Art. 13-14 · PDF pág. 25",
+   "modelo": "modelos/anexo1.docx"
+  },
+  "ddjj_destino": {
+   "t": "DDJJ – destino de vivienda familiar permanente",
+   "ref": "Art. 20 inc. 5 (sociales)",
+   "modelo": "modelos/ddjj_destino.docx"
+  },
+  "ddjj_inmuebles": {
+   "t": "DDJJ – no posesión de inmuebles (grupo familiar)",
+   "ref": "Art. 20 inc. 6-7 (sociales)",
+   "modelo": "modelos/ddjj_inmuebles.docx"
+  },
+  "impugnacion": {
+   "t": "Nota de impugnación a la lista de preadjudicatarios",
+   "ref": "Art. 24",
+   "modelo": "modelos/impugnacion.docx"
+  },
+  "renovacion": {
+   "t": "Solicitud de renovación de plazos (convenio)",
+   "ref": "Art. 40-42",
+   "modelo": "modelos/renovacion.docx"
+  },
+  "prioridad": {
+   "t": "Solicitud de Certificado de Prioridad",
+   "ref": "Art. 32-38",
+   "modelo": "modelos/prioridad.docx"
+  },
+  "refinanciacion": {
+   "t": "Solicitud de refinanciación de deuda",
+   "ref": "Art. 47",
+   "modelo": "modelos/refinanciacion.docx"
+  },
+  "escrituracion": {
+   "t": "Solicitud de escrituración / Título de Propiedad",
+   "ref": "Art. 48-49",
+   "modelo": "modelos/escrituracion.docx"
+  },
+  "anexo2": {
+   "t": "Anexo II – Contrato de Preadjudicación",
+   "ref": "Art. 6 · PDF págs. 26-28"
+  },
+  "anexo3": {
+   "t": "Anexo III – Permiso Precario de Ocupación",
+   "ref": "Art. 6 · PDF págs. 29-32"
+  },
+  "anexo4": {
+   "t": "Anexo IV – Contrato de Comodato",
+   "ref": "Art. 2 · PDF págs. 33-34"
+  }
+ },
+ "mermaid": "flowchart TD\n  s1[\"Inscripción en RUSTIFIV<br/><i>Vecino/a solicitante</i>\"]\n  s2[\"Análisis de demanda y planificación<br/><i>Sec. Planificación y Des. Sustentable</i>\"]\n  s3[\"Resolución fundada: parcelas disponibles, destino y valor<br/><i>Sec. Planificación y Des. Sustentable</i>\"]\n  s4[\"Convocatoria pública (radio, web, carteleras, libro de registro)<br/><i>Sec. Planificación y Des. Sustentable</i>\"]\n  s5[\"Presentación de solicitud y requisitos<br/><i>Vecino/a solicitante</i>\"]\n  s6[\"Verificación de requisitos y puntaje (sociales: informe socioeconómico de Desarrollo Social)<br/><i>Dirección de Tierras Fiscales</i>\"]\n  s7{\"¿Empate de puntaje?<br/><i>Comisión de Preadjudicación</i>\"}\n  s7b[\"Sorteo público y Acta<br/><i>Comisión de Preadjudicación</i>\"]\n  s8[\"Dictamen de la Comisión (unánime o por mayoría)<br/><i>Comisión de Preadjudicación</i>\"]\n  s9[\"Publicación de lista de probables preadjudicatarios<br/><i>Dirección de Tierras Fiscales</i>\"]\n  s10{\"¿Hay impugnaciones?<br/><i>Vecino/a solicitante</i>\"}\n  s10b[\"Impugnación, traslado y resolución (inapelable)<br/><i>Comisión de Preadjudicación</i>\"]\n  s11[\"Ordenanza de preadjudicación (o permiso/comodato por Resolución)<br/><i>Concejo Deliberante</i>\"]\n  s12[\"Promulgación por decreto del Intendente<br/><i>Intendente / Poder Ejecutivo</i>\"]\n  s13[\"Publicación de la preadjudicación<br/><i>Dirección de Tierras Fiscales</i>\"]\n  s14{\"¿Firmó y pagó dentro de 15 días hábiles?<br/><i>Vecino/a solicitante</i>\"}\n  baja[\"Baja automática de la preadjudicación (DTF notifica al Concejo)<br/><i>Dirección de Tierras Fiscales</i>\"]\n  s15[\"Contrato de preadjudicación (Tenencia Condicionada)<br/><i>Intendente / Poder Ejecutivo</i>\"]\n  s16[\"Presentación de planos<br/><i>Vecino/a solicitante</i>\"]\n  s17[\"Inicio de obra<br/><i>Dirección de Obras Particulares</i>\"]\n  s18[\"Final de obra<br/><i>Dirección de Obras Particulares</i>\"]\n  s19{\"¿Cumplió los plazos?<br/><i>Dirección de Obras Particulares</i>\"}\n  ren[\"Convenio de nuevos plazos + Derecho de Oficina (máx. 3)<br/><i>Dirección de Tierras Fiscales</i>\"]\n  s20[\"Certificado Final de Obra y solicitud de escrituración<br/><i>Vecino/a solicitante</i>\"]\n  s21[\"Escritura traslativa de dominio e inscripción<br/><i>Subdirección de Escrituración</i>\"]\n  cad[\"Caducidad (decreta el Ejecutivo; Hacienda fija pago de mejoras útiles autorizadas)<br/><i>Intendente / Poder Ejecutivo</i>\"]\n  cp[\"Certificado de Prioridad (cambio de titular)<br/><i>Vecino/a solicitante</i>\"]\n  cp2[\"Dictamen + Ordenanza; nuevo titular paga en 15 días hábiles<br/><i>Concejo Deliberante</i>\"]\n  ref[\"Refinanciación de deuda sobre la tierra<br/><i>Dirección de Tierras Fiscales</i>\"]\n  e1[\"Licitación Pública o Concurso Público de Precios (bases y garantías por caso)<br/><i>Intendente / Poder Ejecutivo</i>\"]\n  e2[\"Ordenanza de adjudicación (aprobación del Concejo)<br/><i>Concejo Deliberante</i>\"]\n  c1[\"Convenio de compensación con IPPV u organismo: 2 viviendas (≥45 m²) por hectárea cedida<br/><i>Intendente / Poder Ejecutivo</i>\"]\n  c2[\"El Concejo ratifica el convenio<br/><i>Concejo Deliberante</i>\"]\n  c3[\"Ordenanza específica de cesión de la tierra<br/><i>Concejo Deliberante</i>\"]\n  c4[\"Verificación del cumplimiento del convenio antes del título de propiedad<br/><i>Intendente / Poder Ejecutivo</i>\"]\n  c5[\"Viviendas recibidas pasan al patrimonio municipal (uso social; auditoría anual del Concejo)<br/><i>Sec. Desarrollo Social</i>\"]\n  s1 --> s2\n  s2 --> s3\n  s3 --> s4\n  s3 -->|parcela especial| e1\n  s3 -->|conjunto de viviendas| c1\n  s4 --> s5\n  s5 --> s6\n  s6 --> s7\n  s7 -->|sí| s7b\n  s7 -->|no| s8\n  s7b --> s8\n  s8 --> s9\n  s9 --> s10\n  s10 -->|sí| s10b\n  s10 -->|no| s11\n  s10b --> s11\n  s11 --> s12\n  s12 --> s13\n  s13 --> s14\n  s14 -->|sí| s15\n  s14 -->|no| baja\n  s15 --> s16\n  s15 -->|cede derechos| cp\n  s15 -->|con deuda| ref\n  s16 --> s17\n  s17 --> s18\n  s18 --> s19\n  s19 -->|sí| s20\n  s19 -->|no| ren\n  ren -->|cumple| s20\n  ren -->|3° convenio incumplido| cad\n  s20 --> s21\n  cp --> cp2\n  e1 --> e2\n  e2 --> s12\n  c1 --> c2\n  c2 --> c3\n  c3 --> c4\n  c4 --> c5\n  classDef vecino fill:#378ADD22,stroke:#378ADD,color:#222,stroke-width:2px\n  classDef dtf fill:#1D9E7522,stroke:#1D9E75,color:#222,stroke-width:2px\n  classDef spds fill:#63992222,stroke:#639922,color:#222,stroke-width:2px\n  classDef com fill:#BA751722,stroke:#BA7517,color:#222,stroke-width:2px\n  classDef cd fill:#7F77DD22,stroke:#7F77DD,color:#222,stroke-width:2px\n  classDef pe fill:#D85A3022,stroke:#D85A30,color:#222,stroke-width:2px\n  classDef dop fill:#D4537E22,stroke:#D4537E,color:#222,stroke-width:2px\n  classDef esc fill:#88878022,stroke:#888780,color:#222,stroke-width:2px\n  classDef ds fill:#E0B00022,stroke:#E0B000,color:#222,stroke-width:2px\n  class s1 vecino\n  class s2 spds\n  class s3 spds\n  class s4 spds\n  class s5 vecino\n  class s6 dtf\n  class s7 com\n  class s7b com\n  class s8 com\n  class s9 dtf\n  class s10 vecino\n  class s10b com\n  class s11 cd\n  class s12 pe\n  class s13 dtf\n  class s14 vecino\n  class baja dtf\n  class s15 pe\n  class s16 vecino\n  class s17 dop\n  class s18 dop\n  class s19 dop\n  class ren dtf\n  class s20 vecino\n  class s21 esc\n  class cad pe\n  class cp vecino\n  class cp2 cd\n  class ref dtf\n  class e1 pe\n  class e2 cd\n  class c1 pe\n  class c2 cd\n  class c3 cd\n  class c4 pe\n  class c5 ds"
+}

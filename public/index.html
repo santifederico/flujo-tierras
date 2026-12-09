@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flujograma – Ord. 7446</title><style>:root{color-scheme:light;--bg:#f6f5f1;--fg:#1f2a2e;--mu:#667075;--bd:#e3e1d9;--card:#fff;--ac:#1d6f8a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;line-height:1.2}header small{display:block;color:var(--mu);font-weight:400;font-size:12px}
+nav a{display:inline-block;padding:7px 16px;border-radius:20px;text-decoration:none;color:var(--fg);font-weight:600;font-size:14px}
+nav a.on{background:var(--ac);color:#fff}main{max-width:1100px;margin:auto;padding:16px 18px 48px}
+.mu{color:var(--mu);font-size:13px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;color:var(--fg)}.btn:hover{background:#eef5f7}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 12px}.chip{font-size:13px;display:inline-flex;align-items:center;gap:6px}.chip i{width:14px;height:14px;border-radius:4px;display:inline-block}
+#vp{height:calc(100vh - 215px);min-height:420px;overflow:auto;background:#fff;border:1px solid var(--bd);border-radius:12px;cursor:grab}
+#vp.dr{cursor:grabbing;user-select:none}#g{padding:20px;width:max-content}.node{cursor:pointer}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--ac);margin:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--ac);border-radius:10px;padding:12px 16px;margin:10px 0;scroll-margin-top:90px;transition:box-shadow .3s,background .3s}
+.card.ok{opacity:.6}.card.hl{box-shadow:0 0 0 3px #f5c542}.card[hidden],h2[hidden]{display:none}
+.card label{font-weight:700;font-size:16px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}.card input{margin-top:5px;width:18px;height:18px;flex:none}
+.meta{margin:4px 0 2px 28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tag{font-size:12px;padding:2px 10px;border-radius:12px;color:#fff;font-weight:600}
+.de{margin:6px 0 4px 28px;color:#3b474b}.ex{margin:4px 0 0 28px;font-size:14px}.ex a{color:var(--ac)}
+select{padding:7px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff}progress{width:100%;height:10px;accent-color:var(--ac)}</style></head><body><header><h1>Ordenanza 7446<small>Tierras fiscales · San Antonio Oeste</small></h1><nav><a href="index.html" class=on>Flujograma</a><a href="etapas.html">Etapas</a><a href="propuesta.html">Propuesta</a></nav></header><main><div class="bar"><b>Flujograma</b>
+<button class="btn" id="zo">−</button><button class="btn" id="zi">+</button><button class="btn" id="z1">100%</button><button class="btn" id="zf">Ajustar al ancho</button><span class="mu" id="zl"></span></div>
+<p class="mu" style="margin:0">Arrastrá para moverte · tocá una etapa para ver su detalle.</p>
+<div class="chips" id="lg"></div><div id="vp"><div id="g">Cargando diagrama…</div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+fetch('data.json').then(r=>r.json()).then(async D=>{
+ lg.innerHTML=Object.values(D.actores).map(a=>`<span class="chip"><i style="background:${a[1]}"></i>${a[0]}</span>`).join('');
+ mermaid.initialize({startOnLoad:false,theme:'base',themeVariables:{fontSize:'16px',fontFamily:'system-ui,sans-serif',lineColor:'#6b7a80'},flowchart:{useMaxWidth:false,htmlLabels:true,curve:'basis',nodeSpacing:45,rankSpacing:55,padding:12}});
+ try{const {svg}=await mermaid.render('mm',D.mermaid);g.innerHTML=svg}catch(e){g.textContent='No se pudo dibujar el diagrama.';return}
+ const s=g.querySelector('svg'),W=s.viewBox.baseVal.width;let k=1;
+ const set=v=>{k=Math.max(.25,Math.min(2.5,v));s.style.cssText='max-width:none;height:auto;width:'+W*k+'px';zl.textContent=Math.round(k*100)+'%'};
+ set(1);zi.onclick=()=>set(k+.15);zo.onclick=()=>set(k-.15);z1.onclick=()=>set(1);zf.onclick=()=>set((vp.clientWidth-45)/W);
+ let d=null,mv=false;
+ vp.onpointerdown=e=>{if(e.pointerType==='mouse'){d=[e.clientX,e.clientY,vp.scrollLeft,vp.scrollTop];mv=false}};
+ window.onpointermove=e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];if(Math.abs(x)+Math.abs(y)>4){mv=true;vp.classList.add('dr')}vp.scrollLeft=d[2]-x;vp.scrollTop=d[3]-y};
+ window.onpointerup=()=>{d=null;vp.classList.remove('dr')};
+ s.querySelectorAll('.node').forEach(n=>{const m=/^flowchart-(.+)-\d+$/.exec(n.id);if(m)n.onclick=()=>{if(!mv)location.href='etapas.html#'+m[1]}});
+});
+</script></body></html>
