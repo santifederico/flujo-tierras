@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tierras fiscales</title><link rel="stylesheet" href="style.css"></head><body><script>window._err=function(m){if(document.getElementById('errbox'))return;document.body.insertAdjacentHTML('afterbegin','<div id="errbox" style="margin:20px;padding:14px;border:2px solid #d85a30;border-radius:10px;background:#fff3ee;font:14px system-ui"><b>Error en la página:</b> '+String(m).replace(/</g,'&lt;')+'<br><small>Copiá este texto y pasámelo. Si dice que no se pudo cargar data.json, abrí el sitio con python serve.py.</small></div>')};
+window.addEventListener('error',function(e){_err(e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')});
+window.addEventListener('unhandledrejection',function(e){if(e.reason&&e.reason.__shown)return;_err((e.reason&&e.reason.message)||e.reason)});</script><div id="hd"></div><main><div class="bar"><b>Flujograma</b><button class="btn" id="zo">−</button><button class="btn" id="zi">+</button><button class="btn" id="z1">100%</button><button class="btn" id="zf">Ajustar al ancho</button><span class="mu" id="zl"></span></div><p class="mu" style="margin:0">Arrastrá para moverte · tocá una etapa para ver su detalle.</p><div class="chips" id="lg"></div><div id="vp"><div id="g">Cargando diagrama…</div></div></main><script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script><script src="app.js"></script><script>boot('flujograma.html').then(async({M,mu})=>{
+ lg.innerHTML=Object.values(mu.actores).map(a=>`<span class="chip"><i style="background:${a[1]}"></i>${a[0]}</span>`).join('');
+ mermaid.initialize({startOnLoad:false,theme:'base',themeVariables:{fontSize:'16px',fontFamily:'system-ui,sans-serif',lineColor:'#6b7a80'},flowchart:{useMaxWidth:false,htmlLabels:true,curve:'basis',nodeSpacing:45,rankSpacing:55,padding:12}});
+ try{const {svg}=await mermaid.render('mm',mu.mermaid);g.innerHTML=svg}catch(e){g.textContent='No se pudo dibujar el diagrama.';return}
+ const s=g.querySelector('svg'),W=s.viewBox.baseVal.width;let k=1;
+ const set=v=>{k=Math.max(.25,Math.min(2.5,v));s.style.cssText='max-width:none;height:auto;width:'+W*k+'px';zl.textContent=Math.round(k*100)+'%'};
+ set(1);zi.onclick=()=>set(k+.15);zo.onclick=()=>set(k-.15);z1.onclick=()=>set(1);zf.onclick=()=>set((vp.clientWidth-45)/W);
+ let d=null,mv=false;
+ vp.onpointerdown=e=>{if(e.pointerType==='mouse'){d=[e.clientX,e.clientY,vp.scrollLeft,vp.scrollTop];mv=false}};
+ window.onpointermove=e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];if(Math.abs(x)+Math.abs(y)>4){mv=true;vp.classList.add('dr')}vp.scrollLeft=d[2]-x;vp.scrollTop=d[3]-y};
+ window.onpointerup=()=>{d=null;vp.classList.remove('dr')};
+ s.querySelectorAll('.node').forEach(n=>{const m=/^flowchart-(.+)-\d+$/.exec(n.id);if(m)n.onclick=()=>{if(!mv)location.href='etapas.html?m='+M+'#'+m[1]}});
+});</script></body></html>

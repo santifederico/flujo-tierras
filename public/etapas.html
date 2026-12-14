@@ -1,37 +1,17 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Etapas – Ord. 7446</title><style>:root{color-scheme:light;--bg:#f6f5f1;--fg:#1f2a2e;--mu:#667075;--bd:#e3e1d9;--card:#fff;--ac:#1d6f8a}
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;flex-wrap:wrap}
-header h1{font-size:17px;margin:0;line-height:1.2}header small{display:block;color:var(--mu);font-weight:400;font-size:12px}
-nav a{display:inline-block;padding:7px 16px;border-radius:20px;text-decoration:none;color:var(--fg);font-weight:600;font-size:14px}
-nav a.on{background:var(--ac);color:#fff}main{max-width:1100px;margin:auto;padding:16px 18px 48px}
-.mu{color:var(--mu);font-size:13px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.btn{border:1px solid var(--bd);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer;color:var(--fg)}.btn:hover{background:#eef5f7}
-.chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 12px}.chip{font-size:13px;display:inline-flex;align-items:center;gap:6px}.chip i{width:14px;height:14px;border-radius:4px;display:inline-block}
-#vp{height:calc(100vh - 215px);min-height:420px;overflow:auto;background:#fff;border:1px solid var(--bd);border-radius:12px;cursor:grab}
-#vp.dr{cursor:grabbing;user-select:none}#g{padding:20px;width:max-content}.node{cursor:pointer}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--ac);margin:26px 0 8px}
-.card{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--ac);border-radius:10px;padding:12px 16px;margin:10px 0;scroll-margin-top:90px;transition:box-shadow .3s,background .3s}
-.card.ok{opacity:.6}.card.hl{box-shadow:0 0 0 3px #f5c542}.card[hidden],h2[hidden]{display:none}
-.card label{font-weight:700;font-size:16px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}.card input{margin-top:5px;width:18px;height:18px;flex:none}
-.meta{margin:4px 0 2px 28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.tag{font-size:12px;padding:2px 10px;border-radius:12px;color:#fff;font-weight:600}
-.de{margin:6px 0 4px 28px;color:#3b474b}.ex{margin:4px 0 0 28px;font-size:14px}.ex a{color:var(--ac)}
-select{padding:7px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff}progress{width:100%;height:10px;accent-color:var(--ac)}</style></head><body><header><h1>Ordenanza 7446<small>Tierras fiscales · San Antonio Oeste</small></h1><nav><a href="index.html">Flujograma</a><a href="etapas.html" class=on>Etapas</a><a href="propuesta.html">Propuesta</a></nav></header><main><div class="bar"><b>Etapas del proceso</b></div>
-<progress id="pg" max="1" value="0"></progress><div class="mu" id="pt"></div>
-<div class="bar"><select id="f"><option value="">Todos los actores</option></select><button class="btn" id="rs">Reiniciar seguimiento</button></div>
-<div id="list">Cargando…</div></main>
-<script>
-let done={};try{done=JSON.parse(localStorage.getItem('done')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('done',JSON.stringify(done))}catch(e){}};
-fetch('data.json').then(r=>r.json()).then(D=>{
- const ks=Object.keys(D.steps),ph=[];ks.forEach(k=>{if(!ph.includes(D.steps[k].fase))ph.push(D.steps[k].fase)});
- for(const[k,v]of Object.entries(D.actores))f.add(new Option(v[0],k));
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tierras fiscales</title><link rel="stylesheet" href="style.css"></head><body><script>window._err=function(m){if(document.getElementById('errbox'))return;document.body.insertAdjacentHTML('afterbegin','<div id="errbox" style="margin:20px;padding:14px;border:2px solid #d85a30;border-radius:10px;background:#fff3ee;font:14px system-ui"><b>Error en la página:</b> '+String(m).replace(/</g,'&lt;')+'<br><small>Copiá este texto y pasámelo. Si dice que no se pudo cargar data.json, abrí el sitio con python serve.py.</small></div>')};
+window.addEventListener('error',function(e){_err(e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')});
+window.addEventListener('unhandledrejection',function(e){if(e.reason&&e.reason.__shown)return;_err((e.reason&&e.reason.message)||e.reason)});</script><div id="hd"></div><main><div class="bar"><b>Etapas del proceso</b></div><progress id="pg" max="1" value="0"></progress><div class="mu" id="pt"></div><div class="bar"><select id="f"><option value="">Todos los actores</option></select><button class="btn" id="rs">Reiniciar seguimiento</button></div><div id="list">Cargando…</div></main><script src="app.js"></script><script>boot('etapas.html').then(({M,mu})=>{
+ const key='done_'+M;let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}};
+ const ks=Object.keys(mu.steps),ph=[];ks.forEach(k=>{if(!ph.includes(mu.steps[k].fase))ph.push(mu.steps[k].fase)});
+ for(const[k,v]of Object.entries(mu.actores))f.add(new Option(v[0],k));
  const prog=()=>{const n=ks.filter(k=>done[k]).length;pg.value=n/ks.length;pt.textContent=n+' de '+ks.length+' etapas completadas'};
- list.innerHTML=ph.map(p=>`<h2>${p.replace(' ',' · ')}</h2>`+ks.filter(k=>D.steps[k].fase===p).map(k=>{const s=D.steps[k],a=D.actores[s.actor];
-  const docs=s.docs.map(d=>{const x=D.docs[d];return x.modelo?`<a href="${x.modelo}" download>⬇ ${x.t}</a>`:`📄 ${x.t} <span class="mu">(${x.ref})</span>`}).join('<br>');
-  const nx=s.next.map(([n,r])=>`<a href="#${n}">${r?r+' → ':''}${D.steps[n].titulo}</a>`).join(' · ');
+ list.innerHTML=ph.map(p=>`<h2>${p.replace(' ',' · ')}</h2>`+ks.filter(k=>mu.steps[k].fase===p).map(k=>{const s=mu.steps[k],a=mu.actores[s.actor];
+  const docs=s.docs.map(d=>{const x=mu.docs[d];return x.modelo?`<a href="${x.modelo}" download>⬇ ${x.t}</a>`:`📄 ${x.t} <span class="mu">(${x.ref})</span>`}).join('<br>');
+  const nx=s.next.map(([n,r])=>`<a href="#${n}">${r?r+' → ':''}${mu.steps[n].titulo}</a>`).join(' · ');
   return `<article class="card${done[k]?' ok':''}" id="${k}" data-a="${s.actor}" style="border-left-color:${a[1]}">
   <label><input type="checkbox" ${done[k]?'checked':''}><span>${s.titulo}</span></label>
-  <div class="meta"><span class="tag" style="background:${a[1]}">${a[0]}</span><span class="mu">Art. ${s.arts}</span>${s.plazo?`<span>⏱ ${s.plazo}</span>`:''}</div>
+  <div class="meta"><span class="tag" style="background:${a[1]}">${a[0]}</span>${s.arts?`<span class="mu">${s.arts}</span>`:''}${s.plazo?`<span>⏱ ${s.plazo}</span>`:''}</div>
   ${s.desc?`<p class="de">${s.desc}</p>`:''}${docs?`<div class="ex">${docs}</div>`:''}${nx?`<div class="ex mu">Sigue: ${nx}</div>`:''}</article>`}).join('')).join('');
  list.onchange=e=>{const c=e.target.closest('article');done[c.id]=e.target.checked;c.classList.toggle('ok',e.target.checked);save();prog()};
  f.onchange=()=>{list.querySelectorAll('article').forEach(c=>c.hidden=!!f.value&&c.dataset.a!==f.value);
@@ -39,5 +19,4 @@ fetch('data.json').then(r=>r.json()).then(D=>{
  rs.onclick=()=>{if(!confirm('¿Borrar el seguimiento marcado?'))return;done={};save();list.querySelectorAll('article').forEach(c=>{c.classList.remove('ok');c.querySelector('input').checked=false});prog()};
  const go=()=>{const e=document.getElementById(location.hash.slice(1));if(e){e.hidden=false;e.scrollIntoView({block:'center'});e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),2200)}};
  prog();go();window.onhashchange=go;
-});
-</script></body></html>
+});</script></body></html>

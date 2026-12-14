@@ -175,5 +175,3 @@ Con esta mezcla el loteo cubre su costo. El ejemplo **no incluye** costo financi
 - Distribución de ingresos de los inscriptos en el RUSTIFIV.
 - Parcelas con potencial comercial, turístico o industrial y su valor de mercado estimado.
 - Marco provincial aplicable a fideicomisos municipales, contribución por mejoras y financiamiento.
-
-*Siguiente paso posible: armar una planilla o simulador (en Python, integrable a la app) que, con tus datos, calcule subsidio por tramo, flujo del fondo y punto de equilibrio de cada loteo.*
