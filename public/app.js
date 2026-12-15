@@ -15,5 +15,11 @@ async function boot(page){
  <nav>${PAGES.map(([h,t])=>`<a href="${h}?m=${M}"${h===page?' class="on"':''}>${t}</a>`).join('')}</nav>
  <label class="sel">Municipio <select id="msel">${D.municipios.map(m=>`<option value="${m.id}"${m.id===M?' selected':''}>${m.nombre}</option>`).join('')}</select></label></header>`;
  $('#msel').onchange=e=>{location.href=page+'?m='+e.target.value};
+ $('#ft').innerHTML=`<footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-grid">
+ <div><p class="site-footer-brand">Tierras fiscales municipales</p><p class="site-footer-copy">${mu.titulo} · ${mu.nombre}</p></div>
+ <div><h2>Contenido</h2>${PAGES.map(([h,t])=>`<a href="${h}?m=${M}">${t}</a>`).join('')}</div>
+ <div><h2>Municipio</h2><a href="index.html?m=${M}">${mu.nombre}</a></div>
+ <div><h2>Referencia</h2><p class="site-footer-copy">${mu.sigla}</p></div>
+ </div></div></footer>`;
  return {D,M,mu};
 }

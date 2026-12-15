@@ -136,7 +136,11 @@ window.addEventListener('unhandledrejection',function(e){if(e.reason&&e.reason._
 def shell(body, script, mm=False):
     return ('<!doctype html><html lang="es"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Tierras fiscales</title>'
+            '<link rel="preconnect" href="https://fonts.googleapis.com">'
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;600;700&amp;display=swap">'
             '<link rel="stylesheet" href="style.css"></head><body><script>' + ERRS + '</script><div id="hd"></div>' + body +
+            '<div id="ft"></div>' +
             ('<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>' if mm else '') +
             '<script src="app.js"></script><script>' + script + '</script></body></html>')
 
@@ -156,7 +160,7 @@ JS_INICIO = r"""boot('index.html').then(({D})=>{
 
 JS_FLUJO = r"""boot('flujograma.html').then(async({M,mu})=>{
  lg.innerHTML=Object.values(mu.actores).map(a=>`<span class="chip"><i style="background:${a[1]}"></i>${a[0]}</span>`).join('');
- mermaid.initialize({startOnLoad:false,theme:'base',themeVariables:{fontSize:'16px',fontFamily:'system-ui,sans-serif',lineColor:'#6b7a80'},flowchart:{useMaxWidth:false,htmlLabels:true,curve:'basis',nodeSpacing:45,rankSpacing:55,padding:12}});
+ mermaid.initialize({startOnLoad:false,theme:'base',themeVariables:{fontSize:'16px',fontFamily:'Inter,system-ui,sans-serif',lineColor:'#6b7a80'},flowchart:{useMaxWidth:false,htmlLabels:true,curve:'basis',nodeSpacing:45,rankSpacing:55,padding:12}});
  try{const {svg}=await mermaid.render('mm',mu.mermaid);g.innerHTML=svg}catch(e){g.textContent='No se pudo dibujar el diagrama.';return}
  const s=g.querySelector('svg'),W=s.viewBox.baseVal.width;let k=1;
  const set=v=>{k=Math.max(.25,Math.min(2.5,v));s.style.cssText='max-width:none;height:auto;width:'+W*k+'px';zl.textContent=Math.round(k*100)+'%'};
